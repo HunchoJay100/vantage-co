@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vantage — An operator's consultancy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --d-bg: #0A0A0A;
+    --d-bg-2: #101010;
+    --d-text: #F5F5F5;
+    --d-text-soft: rgba(245, 245, 245, 0.78);
+    --d-text-dim: rgba(245, 245, 245, 0.55);
+    --d-text-faint: rgba(245, 245, 245, 0.32);
+    --d-border: rgba(255, 255, 255, 0.08);
+    --d-border-hi: rgba(255, 255, 255, 0.16);
+
+    --l-bg: #FAFAFA;
+    --l-bg-2: #F1F1EF;
+    --l-text: #0A0A0A;
+    --l-text-soft: rgba(10, 10, 10, 0.82);
+    --l-text-dim: rgba(10, 10, 10, 0.56);
+    --l-text-faint: rgba(10, 10, 10, 0.34);
+    --l-border: rgba(10, 10, 10, 0.09);
+    --l-border-hi: rgba(10, 10, 10, 0.22);
+
+    /* Pure mono — no colored accent */
+    --amber: var(--d-text);
+    --amber-hi: #FFFFFF;
+    --amber-deep: var(--l-text);
+
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+    --pad-x: clamp(24px, 5vw, 96px);
+    --pad-y: clamp(100px, 16vh, 180px);
+    --max: 1440px;
+    --max-hero: 1260px;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--d-bg);
+    color: var(--d-text);
+    font-family: var(--sans);
+    font-weight: 400;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  ::selection { background: var(--d-text); color: var(--d-bg); }
+  a { color: inherit; text-decoration: none; }
+
+  .sec-dark { background: var(--d-bg); color: var(--d-text); }
+  .sec-light { background: var(--l-bg); color: var(--l-text); }
+
+  /* ═══ NAV ═══ */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px var(--pad-x);
+    background: rgba(10, 10, 10, 0.65);
+    backdrop-filter: blur(32px) saturate(160%);
+    -webkit-backdrop-filter: blur(32px) saturate(160%);
+    border-bottom: 1px solid var(--d-border);
+  }
+  .nav-brand {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 17px;
+    letter-spacing: -0.03em;
+    color: var(--d-text);
+    display: flex;
+    align-items: baseline;
+    gap: 3px;
+  }
+  .nav-brand .dot {
+    color: var(--d-text);
+    font-weight: 700;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(24px, 3vw, 40px);
+  }
+  .nav-link {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--d-text-dim);
+    transition: color 0.2s ease;
+    letter-spacing: -0.01em;
+  }
+  .nav-link:hover { color: var(--d-text); }
+  .nav-cta {
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--d-bg);
+    background: var(--d-text);
+    padding: 10px 18px;
+    border-radius: 999px;
+    transition: all 0.25s ease;
+    letter-spacing: -0.01em;
+    border: 1px solid var(--d-text);
+  }
+  .nav-cta:hover {
+    background: rgba(245, 245, 245, 0.88);
+    border-color: rgba(245, 245, 245, 0.88);
+  }
+
+  /* ═══ EYEBROW (minimal, no dot) ═══ */
+  .eyebrow {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 14px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .eyebrow .rule {
+    display: inline-block;
+    width: 32px;
+    height: 1px;
+    background: var(--amber);
+    transform: translateY(-4px);
+  }
+  .sec-dark .eyebrow { color: var(--d-text-dim); }
+  .sec-light .eyebrow { color: var(--l-text-dim); }
+
+  /* ═══ HERO (DARK) ═══ */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 160px var(--pad-x) 100px;
+    position: relative;
+  }
+  .hero-inner {
+    max-width: var(--max-hero);
+    width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .hero-label { margin-bottom: 48px; }
+
+  .hero h1 {
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: clamp(52px, 9vw, 144px);
+    line-height: 0.94;
+    letter-spacing: -0.05em;
+    color: var(--d-text);
+    margin-bottom: 48px;
+    max-width: 16ch;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 600;
+    color: var(--d-text);
+  }
+
+  .hero-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(24px, 6vw, 80px);
+    align-items: end;
+    padding-top: 28px;
+    border-top: 1px solid var(--d-border);
+  }
+  @media (max-width: 760px) {
+    .hero-bottom { grid-template-columns: 1fr; gap: 32px; }
+  }
+
+  .hero-sub {
+    font-size: clamp(16px, 1.25vw, 19px);
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--d-text-soft);
+    max-width: 460px;
+    letter-spacing: -0.01em;
+  }
+  .hero-sub .placeholder {
+    color: var(--d-text-faint);
+    font-style: italic;
+  }
+
+  .hero-ctas {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-self: end;
+  }
+  @media (max-width: 760px) { .hero-ctas { justify-self: start; } }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 13px 22px;
+    border-radius: 999px;
+    transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    cursor: pointer;
+    letter-spacing: -0.01em;
+    border: 1px solid transparent;
+  }
+  .btn-primary {
+    background: var(--amber);
+    color: var(--d-bg);
+    border-color: var(--amber);
+  }
+  .btn-primary:hover {
+    background: var(--amber-hi);
+    border-color: var(--amber-hi);
+    transform: translateY(-1px);
+  }
+  .btn-primary .arrow {
+    width: 14px; height: 10px;
+    transition: transform 0.25s ease;
+  }
+  .btn-primary:hover .arrow { transform: translateX(4px); }
+  .btn-ghost-dark {
+    background: transparent;
+    color: var(--d-text);
+    border: 1px solid var(--d-border-hi);
+  }
+  .btn-ghost-dark:hover {
+    border-color: var(--d-text);
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .btn-ghost-light {
+    background: transparent;
+    color: var(--l-text);
+    border: 1px solid var(--l-border-hi);
+  }
+  .btn-ghost-light:hover {
+    border-color: var(--l-text);
+    background: rgba(0, 0, 0, 0.03);
+  }
+
+  /* ═══ PROOF STRIP (DARK) ═══ */
+  .proof {
+    padding: 24px 0;
+    border-top: 1px solid var(--d-border);
+    border-bottom: 1px solid var(--d-border);
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  }
+  .proof-track {
+    display: flex;
+    gap: 64px;
+    white-space: nowrap;
+    animation: marquee 60s linear infinite;
+    width: max-content;
+  }
+  .proof-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--d-text-dim);
+    letter-spacing: -0.005em;
+  }
+  .proof-item::after {
+    content: '';
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    background: var(--amber);
+    opacity: 0.9;
+  }
+  .proof-item:last-child::after { opacity: 1; }
+  @keyframes marquee {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ═══ THESIS (LIGHT) — editorial, asymmetric ═══ */
+  .thesis {
+    padding: var(--pad-y) var(--pad-x);
+  }
+  .thesis-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+  }
+
+  .thesis-head {
+    display: grid;
+    grid-template-columns: 5fr 4fr;
+    gap: clamp(24px, 6vw, 88px);
+    align-items: end;
+    padding-bottom: 80px;
+    border-bottom: 1px solid var(--l-border);
+    margin-bottom: 0;
+  }
+  @media (max-width: 900px) {
+    .thesis-head { grid-template-columns: 1fr; gap: 40px; padding-bottom: 56px; }
+  }
+
+  .thesis-head .eyebrow { margin-bottom: 28px; }
+  .thesis-head h2 {
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: clamp(44px, 6vw, 96px);
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+    color: var(--l-text);
+  }
+  .thesis-head h2 em {
+    font-style: italic;
+    font-weight: 600;
+    color: var(--l-text);
+  }
+
+  .thesis-head .thesis-lede {
+    font-size: clamp(16px, 1.25vw, 19px);
+    color: var(--l-text-soft);
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+    max-width: 460px;
+    padding-bottom: 10px;
+  }
+
+  .thesis-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-bottom: 1px solid var(--l-border);
+  }
+  @media (max-width: 900px) {
+    .thesis-grid { grid-template-columns: 1fr; }
+    .thesis-cell + .thesis-cell { border-left: none; border-top: 1px solid var(--l-border); }
+  }
+  .thesis-cell {
+    padding: clamp(36px, 4vw, 64px) clamp(24px, 3vw, 44px);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    position: relative;
+    transition: background 0.3s ease;
+  }
+  .thesis-cell + .thesis-cell {
+    border-left: 1px solid var(--l-border);
+  }
+  .thesis-cell:hover {
+    background: var(--l-bg-2);
+  }
+  .thesis-cell .num {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--amber-deep);
+    letter-spacing: -0.005em;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .thesis-cell .num::before {
+    content: '';
+    display: inline-block;
+    width: 18px;
+    height: 1px;
+    background: var(--amber);
+    transform: translateY(-4px);
+  }
+  .thesis-cell .h3 {
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: clamp(24px, 2.2vw, 32px);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--l-text);
+  }
+  .thesis-cell .h3 em {
+    font-style: italic;
+    font-weight: 500;
+  }
+  .thesis-cell .body {
+    font-size: 15px;
+    color: var(--l-text-dim);
+    line-height: 1.6;
+    letter-spacing: -0.005em;
+    max-width: 32ch;
+  }
+
+  /* ═══ SERVICES (LIGHT) ═══ */
+  .services {
+    padding: var(--pad-y) var(--pad-x);
+  }
+  .services-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+  }
+  .services-head {
+    display: grid;
+    grid-template-columns: 5fr 4fr;
+    gap: clamp(24px, 6vw, 88px);
+    align-items: end;
+    padding-bottom: 72px;
+    border-bottom: 1px solid var(--l-border);
+  }
+  @media (max-width: 900px) {
+    .services-head { grid-template-columns: 1fr; gap: 40px; padding-bottom: 48px; }
+  }
+  .services-head .eyebrow { margin-bottom: 28px; }
+  .services-head h2 {
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: clamp(44px, 6vw, 96px);
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+    color: var(--l-text);
+  }
+  .services-head h2 em {
+    font-style: italic;
+    font-weight: 600;
+    color: var(--l-text);
+  }
+  .services-head .lede {
+    font-size: clamp(16px, 1.25vw, 19px);
+    color: var(--l-text-soft);
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+    max-width: 460px;
+    padding-bottom: 10px;
+  }
+
+  .pillar {
+    display: grid;
+    grid-template-columns: 4fr 5fr;
+    gap: clamp(24px, 6vw, 88px);
+    padding: clamp(56px, 7vw, 96px) 0;
+    border-bottom: 1px solid var(--l-border);
+  }
+  .pillar:last-child { border-bottom: none; }
+  @media (max-width: 900px) {
+    .pillar { grid-template-columns: 1fr; gap: 32px; padding: 48px 0; }
+  }
+
+  .pillar-num {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--l-text-dim);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .pillar-num::before {
+    content: '';
+    display: inline-block;
+    width: 18px;
+    height: 1px;
+    background: var(--l-text);
+    transform: translateY(-4px);
+  }
+  .pillar-title {
+    font-family: var(--sans);
+    font-size: clamp(40px, 4.8vw, 80px);
+    font-weight: 500;
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+    color: var(--l-text);
+    max-width: 12ch;
+  }
+  .pillar-title em {
+    font-style: italic;
+    font-weight: 600;
+  }
+
+  .pillar-desc {
+    font-size: clamp(16px, 1.25vw, 19px);
+    color: var(--l-text-soft);
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+    max-width: 480px;
+    margin-bottom: 40px;
+  }
+  .pillar-desc em {
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .pillar-list {
+    list-style: none;
+    border-top: 1px solid var(--l-border);
+  }
+  .pillar-list li {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--l-border);
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    font-size: clamp(15px, 1.1vw, 17px);
+    font-weight: 500;
+    color: var(--l-text);
+    letter-spacing: -0.01em;
+    transition: padding-left 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .pillar-list li::before {
+    content: '';
+    display: inline-block;
+    width: 14px;
+    height: 1px;
+    background: var(--l-text-dim);
+    transform: translateY(-4px);
+    transition: width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.3s ease;
+  }
+  .pillar-list li:hover {
+    padding-left: 10px;
+  }
+  .pillar-list li:hover::before {
+    width: 22px;
+    background: var(--l-text);
+  }
+  .pillar-list li .note {
+    color: var(--l-text-dim);
+    font-weight: 400;
+    font-size: 14px;
+    margin-left: auto;
+    letter-spacing: -0.005em;
+  }
+
+  /* ═══ PEEK (DARK) ═══ */
+  .peek {
+    padding: clamp(100px, 14vh, 180px) var(--pad-x);
+  }
+  .peek-inner {
+    max-width: var(--max-hero);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: clamp(24px, 6vw, 80px);
+    align-items: baseline;
+  }
+  @media (max-width: 900px) {
+    .peek-inner { grid-template-columns: 1fr; gap: 28px; }
+  }
+  .peek .eyebrow {}
+  .peek-text {
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: clamp(32px, 4vw, 60px);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    color: var(--d-text);
+  }
+  .peek-text em {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--d-text);
+  }
+  .peek-text .dim { color: var(--d-text-faint); }
+
+  /* ═══ ABOUT (DARK) ═══ */
+  .about {
+    padding: var(--pad-y) var(--pad-x);
+  }
+  .about-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+  }
+  .about-head {
+    display: grid;
+    grid-template-columns: 5fr 4fr;
+    gap: clamp(24px, 6vw, 88px);
+    align-items: end;
+    padding-bottom: 80px;
+    border-bottom: 1px solid var(--d-border);
+    margin-bottom: clamp(56px, 7vw, 96px);
+  }
+  @media (max-width: 900px) {
+    .about-head { grid-template-columns: 1fr; gap: 40px; padding-bottom: 56px; margin-bottom: 56px; }
+  }
+  .about-head .eyebrow { margin-bottom: 28px; }
+  .about-head h2 {
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: clamp(44px, 6vw, 96px);
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+    color: var(--d-text);
+  }
+  .about-head h2 em {
+    font-style: italic;
+    font-weight: 600;
+  }
+  .about-head .lede {
+    font-size: clamp(16px, 1.25vw, 19px);
+    color: var(--d-text-soft);
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+    max-width: 460px;
+    padding-bottom: 10px;
+  }
+  .about-head .lede em {
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .partners {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(24px, 4vw, 56px);
+  }
+  @media (max-width: 760px) {
+    .partners { grid-template-columns: 1fr; gap: 48px; }
+  }
+  .partner {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .portrait {
+    aspect-ratio: 4 / 5;
+    background: var(--d-bg-2);
+    border: 1px solid var(--d-border);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.3s ease;
+  }
+  .portrait:hover { border-color: var(--d-border-hi); }
+  .portrait-placeholder {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--d-text-faint);
+    font-style: italic;
+  }
+
+  .partner-meta {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 16px;
+    padding-top: 4px;
+    border-top: 1px solid var(--d-border);
+    padding: 16px 0 0;
+  }
+  .partner-name {
+    font-family: var(--sans);
+    font-size: clamp(24px, 2.2vw, 30px);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    color: var(--d-text);
+    line-height: 1.1;
+  }
+  .partner-role {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--d-text-dim);
+    letter-spacing: -0.005em;
+  }
+  .partner-quote {
+    font-family: var(--sans);
+    font-size: clamp(16px, 1.25vw, 19px);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.45;
+    letter-spacing: -0.015em;
+    color: var(--d-text);
+    max-width: 24ch;
+    padding-top: 4px;
+  }
+
+  /* ═══ CONTACT (LIGHT) ═══ */
+  .contact {
+    padding: var(--pad-y) var(--pad-x);
+  }
+  .contact-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+  }
+  .contact-head {
+    display: grid;
+    grid-template-columns: 5fr 4fr;
+    gap: clamp(24px, 6vw, 88px);
+    align-items: end;
+    padding-bottom: 80px;
+    border-bottom: 1px solid var(--l-border);
+    margin-bottom: clamp(56px, 7vw, 96px);
+  }
+  @media (max-width: 900px) {
+    .contact-head { grid-template-columns: 1fr; gap: 40px; padding-bottom: 56px; margin-bottom: 56px; }
+  }
+  .contact-head .eyebrow { margin-bottom: 28px; }
+  .contact-head h2 {
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: clamp(44px, 6vw, 96px);
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+    color: var(--l-text);
+  }
+  .contact-head h2 em {
+    font-style: italic;
+    font-weight: 600;
+  }
+  .contact-head .lede {
+    font-size: clamp(16px, 1.25vw, 19px);
+    color: var(--l-text-soft);
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+    max-width: 460px;
+    padding-bottom: 10px;
+  }
+
+  .contact-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    max-width: 1100px;
+  }
+  @media (max-width: 760px) {
+    .contact-form { grid-template-columns: 1fr; }
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px 24px 22px;
+    border-top: 1px solid var(--l-border);
+    border-left: 1px solid var(--l-border);
+    position: relative;
+  }
+  .field:nth-child(2n) { border-right: 1px solid var(--l-border); }
+  @media (max-width: 760px) {
+    .field { border-right: 1px solid var(--l-border); }
+  }
+  .field-full {
+    grid-column: 1 / -1;
+    border-right: 1px solid var(--l-border);
+  }
+  .field-last {
+    border-bottom: 1px solid var(--l-border);
+  }
+  .field label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--l-text-dim);
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: -0.005em;
+    color: var(--l-text);
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 4px 0;
+    width: 100%;
+  }
+  .field input::placeholder,
+  .field textarea::placeholder {
+    color: var(--l-text-faint);
+  }
+  .field textarea {
+    resize: vertical;
+    min-height: 80px;
+    line-height: 1.6;
+  }
+  .field select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'><path d='M1 1.5L6 6.5L11 1.5' stroke='%230A0A0A' stroke-width='1.5' stroke-linecap='round'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 4px center;
+    padding-right: 28px;
+    cursor: pointer;
+  }
+  .field:focus-within {
+    background: var(--l-bg-2);
+  }
+  .field:focus-within label {
+    color: var(--l-text);
+  }
+
+  .form-footer {
+    margin-top: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .form-note {
+    font-size: 13px;
+    color: var(--l-text-dim);
+    max-width: 380px;
+    letter-spacing: -0.005em;
+  }
+  .btn-submit {
+    background: var(--l-text);
+    color: var(--l-bg);
+    border: 1px solid var(--l-text);
+    padding: 14px 28px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 999px;
+    cursor: pointer;
+    letter-spacing: -0.01em;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    font-family: var(--sans);
+  }
+  .btn-submit:hover {
+    background: rgba(10, 10, 10, 0.88);
+    transform: translateY(-1px);
+  }
+  .btn-submit .arrow {
+    width: 14px; height: 10px;
+    transition: transform 0.25s ease;
+  }
+  .btn-submit:hover .arrow { transform: translateX(4px); }
+
+  /* ═══ FOOTER (DARK) ═══ */
+  footer {
+    padding: clamp(60px, 8vh, 100px) var(--pad-x) 36px;
+    border-top: 1px solid var(--d-border);
+  }
+  .footer-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: clamp(24px, 4vw, 56px);
+    padding-bottom: clamp(48px, 6vw, 80px);
+    border-bottom: 1px solid var(--d-border);
+    margin-bottom: 36px;
+  }
+  @media (max-width: 760px) {
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .footer-brand { grid-column: 1 / -1; margin-bottom: 20px; }
+  }
+  .footer-brand-mark {
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: clamp(48px, 6vw, 96px);
+    letter-spacing: -0.04em;
+    color: var(--d-text);
+    line-height: 0.9;
+    margin-bottom: 20px;
+  }
+  .footer-brand-mark .dot { color: var(--d-text); }
+  .footer-brand-sub {
+    font-size: 14px;
+    color: var(--d-text-dim);
+    max-width: 260px;
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+  }
+  .footer-col h4 {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--d-text-dim);
+    margin-bottom: 20px;
+  }
+  .footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .footer-col a {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--d-text);
+    letter-spacing: -0.01em;
+    transition: opacity 0.25s ease;
+  }
+  .footer-col a:hover { opacity: 0.6; }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--d-text-faint);
+    letter-spacing: -0.005em;
+  }
+  .footer-bottom em {
+    font-style: italic;
+    color: var(--d-text-dim);
+  }
+
+  /* ═══ REVEAL ═══ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .reveal.vis { opacity: 1; transform: none; }
+  .reveal-d1 { transition-delay: 0.06s; }
+  .reveal-d2 { transition-delay: 0.12s; }
+  .reveal-d3 { transition-delay: 0.18s; }
+
+  @media (max-width: 640px) {
+    .nav-link:not(.nav-cta) { display: none; }
+    .hero { padding-top: 120px; }
+    .hero h1 { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-brand">
+    <span>Vantage</span><span class="dot">.</span>
+  </a>
+  <div class="nav-links">
+    <a href="#work" class="nav-link">Work</a>
+    <a href="#services" class="nav-link">Services</a>
+    <a href="#about" class="nav-link">About</a>
+    <a href="#contact" class="nav-cta">Start an engagement</a>
+  </div>
+</nav>
+
+<!-- ═══ HERO (DARK) ═══ -->
+<section class="sec-dark hero">
+  <div class="hero-inner">
+    <div class="eyebrow hero-label reveal">
+      <span class="rule"></span>
+      <span>An operator's consultancy</span>
+    </div>
+
+    <h1 class="reveal reveal-d1">
+      Most growth<br>
+      problems are<br>
+      <em>operating</em> problems.
+    </h1>
+
+    <div class="hero-bottom">
+      <p class="hero-sub reveal reveal-d2">
+        <span class="placeholder">[ subhead — Jaden to write: name the wedge — operator-to-operator strategy, systems that install, execution that compounds. ]</span>
+      </p>
+      <div class="hero-ctas reveal reveal-d3">
+        <a href="#contact" class="btn btn-primary">
+          Start an engagement
+          <svg class="arrow" viewBox="0 0 14 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1 5H13M13 5L9 1M13 5L9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a href="#work" class="btn btn-ghost-dark">See our work</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ THESIS (LIGHT) ═══ -->
+<section class="sec-light thesis">
+  <div class="thesis-inner">
+    <div class="thesis-head">
+      <div>
+        <div class="eyebrow reveal">
+          <span class="rule"></span>
+          <span>The Thesis</span>
+        </div>
+        <h2 class="reveal reveal-d1">
+          Clarity compounds.<br>
+          <em>Tactics</em> don't.
+        </h2>
+      </div>
+      <p class="thesis-lede reveal reveal-d2">
+        Every operator we talk to is drowning in tactics — more ads, more content, more tools. The problem is almost never the tactic. It's the system underneath, the offer that hasn't sharpened, the bottleneck no one has named.
+      </p>
+    </div>
+
+    <div class="thesis-grid">
+      <div class="thesis-cell reveal">
+        <span class="num"><span></span>01 &nbsp;&mdash;&nbsp; Diagnose</span>
+        <h3 class="h3">Find what's <em>actually</em> broken.</h3>
+        <p class="body">Deep audit of the business, the operator, and the system underneath. Not the problem your agency is selling.</p>
+      </div>
+      <div class="thesis-cell reveal reveal-d1">
+        <span class="num"><span></span>02 &nbsp;&mdash;&nbsp; Design</span>
+        <h3 class="h3">Build the system that <em>fixes</em> it.</h3>
+        <p class="body">Strategy, positioning, operations, and the specific systems that make the fix repeatable. Not a deck — a blueprint.</p>
+      </div>
+      <div class="thesis-cell reveal reveal-d2">
+        <span class="num"><span></span>03 &nbsp;&mdash;&nbsp; Install</span>
+        <h3 class="h3">Ship it, then <em>run</em> it with you.</h3>
+        <p class="body">Embedded advisory, hands-on execution, and creative through our production arm. You get a partner, not a PDF.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PEEK (DARK) ═══ -->
+<section class="sec-dark peek">
+  <div class="peek-inner">
+    <div class="eyebrow reveal">
+      <span class="rule"></span>
+      <span>What we do</span>
+    </div>
+    <div class="peek-text reveal reveal-d1">
+      Strategy, <em>systems</em>, and execution <span class="dim">—</span> delivered as one.
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES (LIGHT) — Three pillars ═══ -->
+<section class="sec-light services">
+  <div class="services-inner">
+    <div class="services-head">
+      <div>
+        <div class="eyebrow reveal">
+          <span class="rule"></span>
+          <span>The Practice</span>
+        </div>
+        <h2 class="reveal reveal-d1">
+          Three disciplines.<br>
+          <em>One</em> operating mind.
+        </h2>
+      </div>
+      <p class="lede reveal reveal-d2">
+        Strategy is the lead. Systems make it repeatable. Execution ships it. Every engagement starts at one and ends at three — or anywhere along the line if that's where the leverage is.
+      </p>
+    </div>
+
+    <!-- Pillar 01 -->
+    <div class="pillar reveal">
+      <div class="pillar-left">
+        <div class="pillar-num">01 &nbsp;/&nbsp; Strategy</div>
+        <h3 class="pillar-title"><em>Strategy</em> &amp; Consulting.</h3>
+      </div>
+      <div class="pillar-right">
+        <p class="pillar-desc">
+          Deep diagnostic work on the business, the operator, and the system underneath. Built for founders who've outgrown DIY and want a <em>partner</em>, not a vendor.
+        </p>
+        <ul class="pillar-list">
+          <li>Diagnostic sprints<span class="note">1–4 weeks, fixed scope</span></li>
+          <li>Embedded advisory<span class="note">Monthly retainer</span></li>
+          <li>Full partnerships<span class="note">Strategy + execution</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Pillar 02 -->
+    <div class="pillar reveal">
+      <div class="pillar-left">
+        <div class="pillar-num">02 &nbsp;/&nbsp; Build</div>
+        <h3 class="pillar-title">Systems &amp; <em>Products</em>.</h3>
+      </div>
+      <div class="pillar-right">
+        <p class="pillar-desc">
+          Custom tools, dashboards, and operating layers that make a strategy repeatable. The same stack we run our own businesses on &mdash; <em>installed</em> in yours.
+        </p>
+        <ul class="pillar-list">
+          <li>Custom tools &amp; dashboards<span class="note">Internal ops</span></li>
+          <li>Web development<span class="note">Marketing &amp; brand</span></li>
+          <li>App development<span class="note">Native &amp; web</span></li>
+          <li>Workflow automation<span class="note">AI-native ops</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Pillar 03 -->
+    <div class="pillar reveal">
+      <div class="pillar-left">
+        <div class="pillar-num">03 &nbsp;/&nbsp; Execute</div>
+        <h3 class="pillar-title">Growth <em>Marketing</em>.</h3>
+      </div>
+      <div class="pillar-right">
+        <p class="pillar-desc">
+          When the strategy calls for it, our in-house creative arm <em>executes</em>. Ads, content, and brand rollouts delivered by a team that knows the strategy underneath.
+        </p>
+        <ul class="pillar-list">
+          <li>Meta ad management<span class="note">Planning · creative · reporting</span></li>
+          <li>Content &amp; production<span class="note">Video · social · photo</span></li>
+          <li>Social media management<span class="note">Strategy &amp; execution</span></li>
+          <li>Brand &amp; campaign rollouts<span class="note">End-to-end</span></li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ ABOUT (DARK) ═══ -->
+<section class="sec-dark about" id="about">
+  <div class="about-inner">
+    <div class="about-head">
+      <div>
+        <div class="eyebrow reveal">
+          <span class="rule"></span>
+          <span>Who we are</span>
+        </div>
+        <h2 class="reveal reveal-d1">
+          We're not consultants.<br>
+          We're <em>operators</em>.
+        </h2>
+      </div>
+      <p class="lede reveal reveal-d2">
+        Vantage is run by Jaden and Meagan Flynn &mdash; a husband-and-wife operator + creative team. We've built and shipped the exact kind of systems we <em>install</em> for clients. The team we wish we'd had when we were earlier in building.
+      </p>
+    </div>
+
+    <div class="partners">
+      <!-- Jaden -->
+      <div class="partner reveal">
+        <div class="portrait">
+          <span class="portrait-placeholder">Portrait · Jaden</span>
+        </div>
+        <div class="partner-meta">
+          <div class="partner-name">Jaden Flynn</div>
+          <div class="partner-role">Strategy &amp; Systems</div>
+        </div>
+        <p class="partner-quote">
+          "Every system we deploy for a client, we've already run in our own business."
+        </p>
+      </div>
+
+      <!-- Meagan -->
+      <div class="partner reveal reveal-d1">
+        <div class="portrait">
+          <span class="portrait-placeholder">Portrait · Meagan</span>
+        </div>
+        <div class="partner-meta">
+          <div class="partner-name">Meagan Flynn</div>
+          <div class="partner-role">Creative &amp; Execution</div>
+        </div>
+        <p class="partner-quote">
+          "Strategy is the lead. Creative is the payoff. We ship both."
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT (LIGHT) ═══ -->
+<section class="sec-light contact" id="contact">
+  <div class="contact-inner">
+    <div class="contact-head">
+      <div>
+        <div class="eyebrow reveal">
+          <span class="rule"></span>
+          <span>Start here</span>
+        </div>
+        <h2 class="reveal reveal-d1">
+          Tell us what's <em>broken</em>.
+        </h2>
+      </div>
+      <p class="lede reveal reveal-d2">
+        Short form, real response. We'll read it, and if we can help, one of us reaches back within 48 hours. No funnel, no automation, no canned reply.
+      </p>
+    </div>
+
+    <!-- Replace FORM_ID with your Formspree endpoint -->
+    <form class="contact-form reveal" action="https://formspree.io/f/FORM_ID" method="POST">
+      <div class="field">
+        <label for="name">Your name</label>
+        <input type="text" id="name" name="name" placeholder="Jane Operator" required>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="jane@company.com" required>
+      </div>
+      <div class="field">
+        <label for="company">Company or brand</label>
+        <input type="text" id="company" name="company" placeholder="Your business" required>
+      </div>
+      <div class="field">
+        <label for="looking">What are you looking for?</label>
+        <select id="looking" name="looking" required>
+          <option value="">Select one</option>
+          <option value="strategy">Strategy &amp; Consulting</option>
+          <option value="systems">Systems &amp; Products</option>
+          <option value="growth">Growth Marketing</option>
+          <option value="unsure">Not sure yet</option>
+        </select>
+      </div>
+      <div class="field field-full">
+        <label for="budget">Project budget</label>
+        <select id="budget" name="budget">
+          <option value="">Optional</option>
+          <option value="<5k">Under $5K</option>
+          <option value="5-15k">$5K – $15K</option>
+          <option value="15-50k">$15K – $50K</option>
+          <option value="50k+">$50K+</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </div>
+      <div class="field field-full field-last">
+        <label for="problem">Tell us about the problem you're trying to solve</label>
+        <textarea id="problem" name="problem" rows="4" placeholder="What's stuck? What have you already tried? What would a win look like?" required></textarea>
+      </div>
+
+      <div class="form-footer" style="grid-column: 1 / -1;">
+        <p class="form-note">
+          We take on a limited number of engagements each quarter. If we're not the right fit, we'll tell you.
+        </p>
+        <button type="submit" class="btn-submit">
+          Send it
+          <svg class="arrow" viewBox="0 0 14 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1 5H13M13 5L9 1M13 5L9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ═══ FOOTER (DARK) ═══ -->
+<footer class="sec-dark">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-brand-mark">Vantage<span class="dot">.</span></div>
+        <p class="footer-brand-sub">An operator's consultancy. Cookeville, TN &mdash; working with operators anywhere.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#work">Selected work</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Reach out</h4>
+        <ul>
+          <li><a href="mailto:hello@vantage.co">hello@vantage.co</a></li>
+          <li><a href="#contact">Start an engagement</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>&copy; 2026 Vantage Creative &mdash; <em>Strategy, systems, execution.</em></div>
+      <div>vantage.co</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('vis');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
